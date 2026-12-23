@@ -15,7 +15,7 @@ header p{margin-top:6px}
 .track{position:relative;height:118px;margin-top:18px;background:repeating-linear-gradient(#0000 0 26px,#ffffffb0 26px 28px)}
 .track i{position:absolute;top:0;bottom:0;width:3px;background:#fff}
 .track .now{background:var(--yel);width:5px;z-index:1}
-.track span{position:absolute;background:var(--red);padding:0 5px;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap}
+.track span{position:absolute;z-index:1;background:var(--red);padding:0 5px;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap}
 nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
 nav .in{display:flex;overflow-x:auto;gap:4px}
 button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:6px 12px}
@@ -49,3 +49,4 @@ label{font-weight:600;font-size:15px}label :is(input,select){font-weight:400;mar
 .ck{display:flex;gap:12px;align-items:center;font-weight:400;font-size:16px;min-height:44px}.ck input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--red);flex:none}.ck:has(:checked) span{text-decoration:line-through;color:var(--mut)}#ein h3{margin-top:14px}#ein:not(:empty){margin-bottom:36px}
 @media(max-width:560px){.day{grid-template-columns:58px minmax(0,1fr)}}
 #login{max-width:420px;margin:auto;padding:max(48px,12vh) 20px}#login[hidden],#app[hidden]{display:none}#login form{grid-template-columns:1fr}#login h1{color:var(--link)}
+.track .own{width:3px;background:repeating-linear-gradient(#ffd23f 0 6px,#0000 6px 10px)}[hidden]{display:none!important}
