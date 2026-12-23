@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Trainingsplan</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;connect-src 'self' https://lstizpyzbcwofbihgvzl.supabase.co wss://lstizpyzbcwofbihgvzl.supabase.co;object-src 'none';base-uri 'none';form-action 'self'">
+<meta name="theme-color" content="#a93f27"><meta name="apple-mobile-web-app-title" content="Training"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/180.png"><link rel="icon" href="icons/192.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<main id="login" hidden><h1>Trainingsplan</h1><form id="lf"><label>E-Mail<input id="l-m" type="email" autocomplete="username" required></label><label>Passwort<input id="l-p" type="password" autocomplete="current-password" required></label><button class="pri">Anmelden</button><p id="lm" role="alert"></p></form></main>
+<div id="app" hidden>
+<header><div class="in"><h1 id="tt">Trainingsplan</h1><p id="sub"></p></div><div class="track" id="track" role="img" aria-label="Saisonverlauf mit den Wettkämpfen"></div></header>
+<nav><div class="in" id="tabs"><button data-t="woche">Woche</button><button data-t="rezepte">Rezepte</button><button data-t="reisen">Reisen und Pausen</button><button data-t="saison">Saison</button><button data-t="werte">Werte</button></div></nav>
+<main class="in"><div id="msg" role="status"></div>
+<section id="s-woche"><div class="bar"><div class="seg" id="who"></div><button id="pdf">Woche als PDF</button></div>
+<div class="bar"><div><h2 id="wt"></h2><p class="mut" id="ws"></p></div><div class="seg"><button id="prev" aria-label="Vorherige Woche">←</button><button id="cur">Aktuell</button><button id="next" aria-label="Nächste Woche">→</button></div></div><div id="days"></div><p class="mut" id="wxn"></p></section>
+<section id="s-rezepte" hidden><div id="ein"></div><h2>Vegane Rezepte</h2><p class="mut">Nährwerte sind gerundete Richtwerte. Im Wochenplan steht für jeden Abend ein Vorschlag, passend zum Training.</p><div class="chips" id="tg" role="group" aria-label="Rezepte filtern"></div><div id="rz"></div></section>
+<section id="s-reisen" hidden><h2>Reisen und Pausen</h2><p class="mut">Trag den Zeitraum ein, der Plan stellt sich sofort um. Entfernst du den Eintrag, gilt wieder der alte Plan.</p>
+<form id="bf"><div class="full"><span class="lb" id="b-wl">Für wen</span><div class="seg" id="b-ws" role="group" aria-labelledby="b-wl"></div><select id="b-who" hidden></select></div><label>Was<select id="b-type"><option value="reise">Reise</option><option value="urlaub">Urlaub</option><option value="leicht">Leichte Tage</option><option value="schmerz">Schmerzen beim Laufen</option></select></label><label id="b-eql">Vor Ort<select id="b-eq"><option value="laufband">Gym mit Laufband</option><option value="gewichte">Gym nur mit Gewichten</option><option value="rudern">Rudergerät</option><option value="nichts">Kein Gym</option></select></label><label>Von<input type="date" id="b-from" required></label><label>Bis<input type="date" id="b-to" required></label><div class="full"><span class="lb" id="b-dl">Dauer ab „Von“</span><div class="seg" id="b-ds" role="group" aria-labelledby="b-dl"><button type="button" data-n="1">1 Tag</button><button type="button" data-n="2">2 Tage</button><button type="button" data-n="3">3 Tage</button><button type="button" data-n="7">1 Woche</button></div></div><p id="prev-t" class="why" aria-live="polite">Wähle einen Zeitraum, dann siehst du hier, was sich ändert.</p><button class="pri" id="b-save">Eintragen</button></form><div id="bl"></div></section>
+<section id="s-saison" hidden><h2 id="se-t"></h2><p class="mut" style="margin-bottom:16px" id="se-n"></p><div id="phs"></div></section>
+<section id="s-werte" hidden><h2>Werte und Namen</h2><p class="mut">Nach dem FTP-Test hier den neuen Wert eintragen, dann passen die Wattangaben.</p><form id="sf"><label>Name 1<input id="n-b" maxlength="20" required></label><label>Name 2<input id="n-a" maxlength="20" required></label><label id="ftpl">FTP in Watt<input id="ftp" type="number" min="100" max="500" inputmode="numeric" required></label><button class="pri">Speichern</button></form><h2>Konto</h2><form id="pf"><label>Neues Passwort<input id="p-n" type="password" autocomplete="new-password" minlength="10" required></label><button>Passwort ändern</button><p class="mut" id="pm" role="status"></p></form><button id="out">Abmelden</button></section>
+</main>
+</div>
+<script src="vendor/supabase.js"></script><script src="config.js"></script><script src="app.js"></script><script src="store.js"></script>
+</body></html>
