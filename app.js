@@ -240,7 +240,7 @@ $('pdf').onclick=async()=>{const b=$('pdf');b.disabled=true;try{const d=await cl
 const fill=()=>{$('n-a').value=st.a;$('n-b').value=st.b;$('ftp').value=st.ftp};
 async function start(){try{view=localStorage.view||'beide'}catch{}if(!['beide','a','b'].includes(view))view='beide';wk=weekOf(now());flash='Eure Einträge werden geladen …';fill();tab();render();
  const slow=setTimeout(()=>{if(!ready){flash='Eure Einträge sind gerade nicht erreichbar. Du siehst den Grundplan, Eintragen geht erst mit Verbindung.';render()}},10000);
- claude?.use?.('user')?.then(u=>u?.isOwner()).then(o=>{if(o){ord=['a','b'];render()}},()=>{});
+ claude?.use?.('user')?.then(u=>u?.isOwner()).then(o=>{if(o)ord=['a','b'];$('b-who').value=ord[0];render()},()=>{});
  db=await claude?.use?.('db')||null;if(!db){clearTimeout(slow);flash='Speichern geht hier nicht. Lade die Seite neu.';render();return}
  const got=new Set,sub=(c,f)=>db.collection(c).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());f(o);if(!s.metadata?.fromCache)got.add(c);if(!ready&&got.size===6){ready=true;clearTimeout(slow);flash=''}if(!document.activeElement?.matches?.('#days select'))render()},()=>{flash='Eure Einträge ließen sich nicht laden. Lade die Seite neu.';render()});
  sub('log',o=>log=o);sub('moves',o=>ov=o);sub('food',o=>food=o);sub('blocks',o=>bl=o);sub('weather',o=>{wx=o.now||null;ist={a:o['ist-a'],b:o['ist-b']}});sub('settings',o=>{if(o.main){const n={...st,...o.main};if(JSON.stringify(n)!==JSON.stringify(st)){st=n;fill()}}})}
